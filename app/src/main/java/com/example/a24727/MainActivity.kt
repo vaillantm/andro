@@ -1,5 +1,6 @@
 package com.example.a24727
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Button
@@ -27,11 +28,17 @@ class MainActivity : AppCompatActivity() {
         // Get views
         val tvHello = findViewById<TextView>(R.id.tvHello)
         val btnClickMe = findViewById<Button>(R.id.btnClickMe)
+        val btnGoToSecondActivity = findViewById<Button>(R.id.btnGoToSecondActivity)
 
         // Set button click listener
         btnClickMe.setOnClickListener {
-            tvHello.text = "Button clicked!"
+            tvHello.text = getString(R.string.button_clicked)
             Toast.makeText(this, "You clicked the button!", Toast.LENGTH_SHORT).show()
+        }
+
+        btnGoToSecondActivity.setOnClickListener {
+            val intent = Intent(this, SecondActivity::class.java)
+            startActivity(intent)
         }
     }
 
